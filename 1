@@ -1,0 +1,374 @@
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import {
+  Calendar,
+  MapPin,
+  Clock,
+  Star,
+  Heart,
+  Users,
+  Leaf,
+  Unlock,
+  Crown,
+  Trash2,
+  RefreshCcw,
+  Target,
+  Ear,
+  ChevronLeft,
+  ChevronRight,
+  Phone,
+  Mail,
+  Send,
+  ChevronDown,
+  Waves,
+  Sun,
+  X,
+  Check,
+} from "lucide-react";
+
+// ▶ Блок «Что вы получите»
+const benefits = [
+  { icon: Ear, text: "Научитесь слышать своё подсознание, доверять телу и своим естественным реакциям" },
+  { icon: Crown, text: "Откроете и усилите свои ключевые сильные стороны" },
+  { icon: Star, text: "Укрепите чувство собственной ценности и уверенности" },
+  { icon: Trash2, text: "Освободитесь от мешающих сценариев прошлого" },
+  { icon: Unlock, text: "Преодолеете страхи и позволите себе большее" },
+  { icon: Leaf, text: "Очистите тело от накопленного энергетического груза" },
+  { icon: RefreshCcw, text: "Наполнитесь свежими ресурсами и запустите новое состояние для успехов" },
+  { icon: Target, text: "Обретёте лёгкость в достижении любых целей" },
+];
+
+export default function MaldivesRetreatLanding() {
+  const HERO_IMAGES = [
+    "https://plus.unsplash.com/premium_photo-1666286163385-abe05f0326c4?q=80&w=1975&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.unsplash.com/photo-1467377791767-c929b5dc9a23?q=80&w=2664&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://images.unsplash.com/photo-1489252614717-e24ec918e368?q=80&w=2664&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "https://assets.avanihotels.com/image/upload/q_auto,f_auto,c_limit,w_1045/media/minor/avani/images/fares-maldives/contact/aerial_resort_view_avani_plus_fares_maldives_resort_944x510.jpg",
+    "https://plantravel.ru/Upload/images/467217105.jpg",
+  ];
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % HERO_IMAGES.length);
+    }, 8000);
+    return () => clearInterval(interval);
+  }, [HERO_IMAGES.length]);
+
+  const HERO_IMAGE = HERO_IMAGES[currentIndex];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-sky-50 via-white to-white text-gray-900">
+      {/* SECTION: Hero */}
+      <section className="relative overflow-hidden group">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={HERO_IMAGE}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.2 }}
+            className="absolute inset-0 bg-cover bg-center z-0 transition-all duration-700 group-hover:blur-[1px]"
+            style={{ backgroundImage: `url(${HERO_IMAGE})`, filter: "blur(2px)" }}
+            aria-hidden
+          />
+        </AnimatePresence>
+
+        <div className="absolute inset-0 bg-sky-900/40 z-10" />
+
+        {/* Навигация: стрелки */}
+        <div className="absolute inset-y-0 left-4 z-20 flex items-center">
+          <button
+            onClick={() => setCurrentIndex((prev) => (prev - 1 + HERO_IMAGES.length) % HERO_IMAGES.length)}
+            className="bg-white/50 hover:bg-white/70 text-gray-800 rounded-full p-2 shadow"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+        </div>
+        <div className="absolute inset-y-0 right-4 z-20 flex items-center">
+          <button
+            onClick={() => setCurrentIndex((prev) => (prev + 1) % HERO_IMAGES.length)}
+            className="bg-white/50 hover:bg-white/70 text-gray-800 rounded-full p-2 shadow"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+        </div>
+
+        {/* Навигация: точки */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+          {HERO_IMAGES.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrentIndex(i)}
+              className={`w-3 h-3 rounded-full ${i === currentIndex ? "bg-white" : "bg-white/50"}`}
+            />
+          ))}
+        </div>
+
+        <div className="relative z-20 max-w-6xl mx-auto px-4 py-24 md:py-36">
+          <div className="grid md:grid-cols-2 gap-10 items-center">
+            {/* Левая колонка */}
+            <div className="text-white">
+              <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-4xl md:text-6xl font-semibold leading-tight">
+                ПЕРЕЗАГРУЗКА НА МАЛЬДИВАХ
+              </motion.h1>
+              <p className="mt-5 text-lg md:text-xl text-white/90 max-w-xl">
+                8 дней глубины, тишины и океана. Перезагрузка тела, денег и отношений в окружении белых пляжей и кристального рифа.
+              </p>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 text-gray-800 text-sm shadow"><Calendar className="w-4 h-4"/>7–16 ноября 2025</span>
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 text-gray-800 text-sm shadow"><MapPin className="w-4 h-4"/>Атолл Баа, Мальдивы</span>
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 text-gray-800 text-sm shadow"><Users className="w-4 h-4"/>Только 20 мест</span>
+              </div>
+
+              <div className="mt-8 flex items-center gap-4">
+                <Button size="lg" className="rounded-2xl" asChild>
+                  <a href="#form">Выбрать пакет</a>
+                </Button>
+                <Button size="lg" variant="secondary" className="rounded-2xl" asChild>
+                  <a href="#program">Смотреть программу</a>
+                </Button>
+              </div>
+
+              <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-xl bg-white/90 shadow"><Clock className="w-5 h-5" /></div>
+                  <div>
+                    <div className="text-sm text-white/80">Длительность</div>
+                    <div className="font-semibold text-white">8 дней / 9 ночей</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-xl bg-white/90 shadow"><Star className="w-5 h-5" /></div>
+                  <div>
+                    <div className="text-sm text-white/80">Уровень</div>
+                    <div className="font-semibold text-white">Мягко и глубоко</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-xl bg-white/90 shadow"><Heart className="w-5 h-5" /></div>
+                  <div>
+                    <div className="text-sm text-white/80">Фокус</div>
+                    <div className="font-semibold text-white">Я - отношения и деньги. Перезагрузка.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Правая колонка */}
+            <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.1 }} className="bg-white/90 rounded-3xl shadow-xl p-6 backdrop-blur">
+              <h3 className="text-xl font-semibold">Что вы получите</h3>
+              <Separator className="my-4" />
+              <div className="grid sm:grid-cols-2 gap-4">
+                {benefits.map((b, i) => (
+                  <div key={i} className="flex items-start gap-3">
+                    <div className="p-2 rounded-xl bg-sky-50">
+                      <b.icon className="w-5 h-5" />
+                    </div>
+                    <div className="text-sm">{b.text}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-6">
+                <Button className="w-full rounded-2xl" asChild>
+                  <a href="#form">Оставить заявку</a>
+                </Button>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        <svg className="-mb-1" viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg"><path fill="#ffffff" d="M0,64L60,64C120,64,240,64,360,85.3C480,107,600,149,720,154.7C840,160,960,128,1080,117.3C1200,107,1320,117,1380,122.7L1440,128L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"></path></svg>
+      </section>
+
+      {/* SECTION: Program */}
+      <section id="program" className="max-w-6xl mx-auto px-4 py-16">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl md:text-4xl font-semibold">Программа ретрита</h2>
+          <p className="text-gray-600 mt-2">Сбалансированное сочетание практик, интеграции и океана • 8 дней / 9 ночей</p>
+        </div>
+        <div className="grid md:grid-cols-4 gap-6">
+          {[
+            { title: "Энергетические практики", desc: "Для раскрытия внутреннего потенциала.", icon: Sun },
+            { title: "Глубинные сессии", desc: "Трансформационные сессии для достижения гармонии и баланса.", icon: Heart },
+            { title: "Мастермайнды", desc: "Общие и индивидуальные расстановки для глубокого понимания себя.", icon: Star },
+            { title: "Океан-терапия", desc: "Упражнения для проработки эмоциональных блоков посреди океана.", icon: Waves },
+          ].map((b, i) => (
+            <Card key={i} className="rounded-2xl">
+              <CardHeader>
+                <div className="w-10 h-10 rounded-xl bg-sky-50 flex items-center justify-center mb-3"><b.icon className="w-5 h-5"/></div>
+                <CardTitle className="text-lg">{b.title}</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-gray-600">{b.desc}</CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION: Место и проживание */}
+      <section id="place" className="bg-sky-50/60">
+        <div className="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-semibold">Остров, виллы, океан</h2>
+            <p className="mt-4 text-gray-600">Атолл Баа: белый песок, домашний риф и бирюзовая лагуна. Проживание в виллах 5* с частным выходом к воде. Питание — здоровое, авторское, от локальных поваров.</p>
+            <div className="mt-6 grid sm:grid-cols-2 gap-3 text-sm">
+              <Badge variant="secondary" className="justify-start py-2"><Check className="w-4 h-4 mr-2"/>Трансфер встречаем</Badge>
+              <Badge variant="secondary" className="justify-start py-2"><Check className="w-4 h-4 mr-2"/>Wi-Fi на территории</Badge>
+              <Badge variant="secondary" className="justify-start py-2"><Check className="w-4 h-4 mr-2"/>Йога-пространство</Badge>
+              <Badge variant="secondary" className="justify-start py-2"><Check className="w-4 h-4 mr-2"/>Снорклинг-споты</Badge>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <img alt="beach" className="rounded-2xl shadow object-cover h-48 md:h-60 w-full" src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?q=80&w=1200&auto=format&fit=crop"/>
+            <img alt="villa" className="rounded-2xl shadow object-cover h-48 md:h-60 w-full" src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1200&auto=format&fit=crop"/>
+            <img alt="reef" className="rounded-2xl shadow object-cover h-48 md:h-60 w-full" src="https://images.unsplash.com/photo-1505764706515-aa95265c5abc?q=80&w=1200&auto=format&fit=crop"/>
+            <img alt="sunset" className="rounded-2xl shadow object-cover h-48 md:h-60 w-full" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop"/>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION: Что включено / не включено */}
+      <section className="max-w-6xl mx-auto px-4 py-16">
+        <div className="grid md:grid-cols-2 gap-8">
+          <Card className="rounded-2xl">
+            <CardHeader>
+              <CardTitle className="text-2xl">Включено</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3 text-sm">
+                {[
+                  "Проживание 8 дней / 9 ночей",
+                  "Трехразовое питание",
+                  "Ежедневные практики, групповые и личные сессии",
+                  "Авиаперелет и трансфер до острова",
+                  "Проживание в двухместном номере (можно поменять на одноместный за дополнительную плату)",
+                ].map((i, idx) => (
+                  <li key={idx} className="flex items-start gap-3"><Check className="w-5 h-5 mt-0.5"/> <span>{i}</span></li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl">
+            <CardHeader>
+              <CardTitle className="text-2xl">Не включено</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3 text-sm">
+                {[
+                  "Туристический сбор (12$/сутки)",
+                  "Возвратный залог",
+                  "Страховка (рекомендуем оформить заранее)",
+                ].map((i, idx) => (
+                  <li key={idx} className="flex items-start gap-3"><X className="w-5 h-5 mt-0.5"/> <span>{i}</span></li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* SECTION: Experts */}
+      <section id="experts" className="max-w-6xl mx-auto px-4 py-16">
+        <h2 className="text-3xl md:text-4xl font-semibold text-center mb-10">Ведущие ретрита</h2>
+        <div className="grid md:grid-cols-2 gap-8">
+          <Card className="rounded-2xl overflow-hidden shadow flex flex-col items-center p-6">
+            <img src="https://res.cloudinary.com/dovirmddz/image/upload/v1755990962/2025-08-23_23.31.08_r8urul.jpg" alt="Ольга Орлова" className="w-40 h-40 rounded-full object-cover object-top" />
+            <CardContent className="p-4 text-center">
+              <h3 className="text-xl font-semibold">Ольга Орлова</h3>
+              <p className="text-sm text-gray-600 mt-2">Квантовый психолог, мастер психологических разборов, энергопрактик, телесный терапевт</p>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl overflow-hidden shadow flex flex-col items-center p-6">
+            <img src="https://res.cloudinary.com/dovirmddz/image/upload/v1755991008/2025-08-23_23.31.13_wza6fy.jpg" alt="Ольга Королькова" className="w-40 h-40 rounded-full object-cover" />
+            <CardContent className="p-4 text-center">
+              <h3 className="text-xl font-semibold">Ольга Королькова</h3>
+              <p className="text-sm text-gray-600 mt-2">Психолог, мастер психологических разборов, расстановщик</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* SECTION: FAQ */}
+      <section id="faq" className="bg-sky-50/60">
+        <div className="max-w-6xl mx-auto px-4 py-16">
+          <h2 className="text-3xl md:text-4xl font-semibold text-center mb-8">Частые вопросы</h2>
+          <div className="max-w-3xl mx-auto divide-y rounded-2xl bg-white shadow">
+            {[
+              { q: "Какие даты ретрита?", a: "7–16 ноября 2025. Подтверждение брони — после заявки." },
+              { q: "Что по перелёту?", a: "Прилёт в Мале (MLE). Встречаем в аэропорту и сопровождаем до острова (спидбот/гидросамолёт)." },
+              { q: "Подойдёт, если я новичок?", a: "Да. Программа мягкая и адаптируется под уровень. Важен лишь ваш запрос и желание изменений." },
+              { q: "Можно в рассрочку?", a: "Доступны поэтапные оплаты — уточняйте при заявке." },
+              { q: "Возвраты?", a: "Условия отмены и переносов отправим в договоре-оферте перед оплатой." },
+            ].map((f, i) => (
+              <details key={i} className="group p-5" open={i===0}>
+                <summary className="flex items-center justify-between cursor-pointer list-none">
+                  <span className="font-medium">{f.q}</span>
+                  <ChevronDown className="w-5 h-5 transition-transform group-open:rotate-180"/>
+                </summary>
+                <p className="mt-3 text-gray-600 text-sm">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION: Form */}
+      <section id="form" className="max-w-6xl mx-auto px-4 py-16">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-semibold">Забронировать место</h2>
+            <p className="mt-3 text-gray-600">Оставьте контакты — пришлём детали программы, договор и варианты перелёта. Ответим на вопросы.</p>
+            <div className="mt-6 space-y-3 text-sm">
+              <div className="flex items-center gap-2"><Phone className="w-4 h-4"/> <span>WhatsApp: +00 000 0000</span></div>
+              <div className="flex items-center gap-2"><Mail className="w-4 h-4"/> <span>retreat@example.com</span></div>
+            </div>
+          </div>
+
+          <form className="bg-white rounded-2xl p-6 shadow">
+            <div className="grid gap-4">
+              <Input required placeholder="Имя"/>
+              <Input required placeholder="Телефон (WhatsApp/Telegram)"/>
+              <Input type="email" placeholder="Email (по желанию)"/>
+              <Textarea rows={4} placeholder="Коротко опишите запрос"/>
+              <Button type="submit" className="rounded-2xl"><Send className="w-4 h-4 mr-2"/> Отправить</Button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      {/* SECTION: Footer */}
+      <footer className="bg-sky-900 text-white py-10">
+        <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8">
+          <div>
+            <h3 className="font-semibold mb-2">О ретрите</h3>
+            <p className="text-sm text-white/80">Перезагрузка на Мальдивах — уникальное сочетание практик, отдыха и вдохновения в одном из самых красивых мест планеты.</p>
+          </div>
+          <div>
+            <h3 className="font-semibold mb-2">Контакты</h3>
+            <p className="text-sm text-white/80">Телефон: +7 999 123-45-67</p>
+            <p className="text-sm text-white/80">Email: retreat@example.com</p>
+          </div>
+          <div>
+            <h3 className="font-semibold mb-2">Соцсети</h3>
+            <div className="flex gap-3">
+              <a href="#" className="text-white/80 hover:text-white">Instagram</a>
+              <a href="#" className="text-white/80 hover:text-white">Telegram</a>
+              <a href="#" className="text-white/80 hover:text-white">YouTube</a>
+            </div>
+          </div>
+        </div>
+        <p className="text-center text-sm text-white/60 mt-6">© 2025 Maldives Retreat. Все права защищены.</p>
+      </footer>
+    </div>
+  );
+}
